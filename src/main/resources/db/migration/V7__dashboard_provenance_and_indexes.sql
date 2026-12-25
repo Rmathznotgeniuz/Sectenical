@@ -1,0 +1,11 @@
+ALTER TABLE runtime_events ADD COLUMN origin VARCHAR(32) NOT NULL DEFAULT 'UNKNOWN';
+ALTER TABLE network_events ADD COLUMN origin VARCHAR(32) NOT NULL DEFAULT 'UNKNOWN';
+ALTER TABLE authentication_events ADD COLUMN origin VARCHAR(32) NOT NULL DEFAULT 'UNKNOWN';
+ALTER TABLE workflow_executions ADD COLUMN origin VARCHAR(32) NOT NULL DEFAULT 'UNKNOWN';
+CREATE INDEX idx_incidents_created_at ON security_incidents(created_at);
+CREATE INDEX idx_executions_started_at ON workflow_executions(started_at);
+CREATE INDEX idx_runtime_observed_at ON runtime_events(observed_at);
+CREATE INDEX idx_network_observed_at ON network_events(observed_at);
+CREATE INDEX idx_auth_observed_at ON authentication_events(observed_at);
+CREATE INDEX idx_telemetry_observed_at ON telemetry_events(observed_at);
+CREATE INDEX idx_response_created_at ON response_actions(created_at);

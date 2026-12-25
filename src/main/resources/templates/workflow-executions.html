@@ -1,0 +1,7 @@
+<!doctype html><html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security" th:replace="~{layout :: layout('Workflow Executions',~{::main})}"><head></head><body><main>
+<div class="page-header"><div><h1 class="page-title">Workflow Executions</h1><p class="page-subtitle">Recorded workflow execution history</p></div><div class="toolbar"><button class="btn" data-refresh>Refresh</button></div></div>
+<div class="panel"><div class="table-tools"><input data-search placeholder="Search executions" aria-label="Search executions"></div><div class="table-wrap"><table><thead><tr><th>Workflow</th><th>Status</th><th>Initiator</th><th>Started</th></tr></thead><tbody>
+<tr th:if="${#lists.isEmpty(executions)}"><td colspan="4"><div class="empty-state"><strong>No executions</strong>No workflow executions are recorded.</div></td></tr>
+<tr th:each="e:${executions}"><td th:text="${e.workflow.name}"></td><td><span th:text="${e.status}"></span> <a sec:authorize="hasRole('ADMIN')" th:href="@{/workflows/executions/{id}/history(id=${e.id})}">Node history</a></td><td th:text="${e.initiatedBy}"></td><td th:text="${#temporals.format(e.startedAt,'yyyy-MM-dd HH:mm')}"></td></tr>
+</tbody></table></div></div>
+</main></body></html>
